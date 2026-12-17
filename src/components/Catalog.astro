@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { business, categories, categoryIds, whatsappLink } from '../data/business';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  products: CollectionEntry<'products'>[];
+}
+
+const { products } = Astro.props;
+const filterBrands = [...new Set(products.flatMap(({ data }) => data.brand ? [data.brand] : []))].sort();
+---
+<section id="productos" class="section" aria-labelledby="titulo-productos">
+  <div class="shell">
+    <SectionHeading id="titulo-productos" label="02 / Catálogo" title="Productos destacados" description="Consultá opciones y disponibilidad por WhatsApp." />
+    <search class="catalog-filters" aria-label="Buscar productos" data-catalog-controls hidden>
+      <div class="catalog-field">
+        <label for="buscar-producto">Buscar producto</label>
+        <input id="buscar-producto" name="buscar" type="search" placeholder="Ej. taladro" />
+      </div>
+      <div class="catalog-field">
+        <label for="filtrar-categoria">Categoría</label>
+        <select id="filtrar-categoria" name="categoria">
+          <option value="">Todas las categorías</option>
+          {categoryIds.map((id) => <option value={id}>{categories[id].label}</option>)}
+        </select>
+      </div>
+      {filterBrands.length > 0 && (
+        <div class="catalog-field">
+          <label for="filtrar-marca">Marca</label>
+          <select id="filtrar-marca" name="marca">
+            <option value="">Todas las marcas</option>
+            {filterBrands.map((brand) => <option value={brand}>{brand}</option>)}
+          </select>
+        </div>
+      )}
+      <a class="text-link catalog-reset" href="#categorias">Ver categorías <span aria-hidden="true">↑</span></a>
+    </search>
+    <p class="sr-only" id="resultados-productos" role="status"></p>
+    <div class="product-grid">
+      {products.map(({ id, data }) => (
+        <article class="product-card" data-product={id} data-name={data.name} data-category={data.category} data-brand={data.brand ?? ''} data-search={`${data.name} ${data.description} ${categories[data.category].label} ${data.brand ?? ''}`}>
+          <div class="product-photo">
+            <Image src={data.image} alt={data.imageAlt} widths={[192, 320, 480, 640]} sizes="(max-width: 607px) 6.5rem, (max-width: 959px) 47vw, 29vw" width={480} />
+          </div>
+          <div class="product-body">
+            <p class="product-meta">{categories[data.category].label}{data.brand && ` / ${data.brand}`}</p>
+            <h3>{data.name}</h3>
+            <p class="product-price">Consultar precio</p>
+            <details class="product-detail">
+              <summary>Ver detalles</summary>
+              <p>{data.description}</p>
+            </details>
+            <button class="button button-small" type="button" data-add={id} aria-label={`Agregar ${data.name} a la cotización`} hidden>+ Agregar a cotización</button>
+            <a class="button button-small" data-catalog-fallback href={whatsappLink(`Hola, ${business.name}. Quisiera consultar por ${data.name}.`)}>Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div id="sin-productos" class="empty-state" hidden>
+      <p>No hay productos que coincidan con estos filtros.</p>
+      <a class="text-link" href="#cotizacion">Contanos qué necesitás en tu cotización <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>

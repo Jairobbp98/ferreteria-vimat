@@ -1,0 +1,9 @@
+{
+  "name": "Materiales para obra",
+  "category": "construccion",
+  "description": "Compartí tu lista de materiales para consultar opciones y disponibilidad.",
+  "image": "../../assets/planos.jpg",
+  "imageAlt": "Persona dibujando sobre un plano de construcción",
+  "illustrative": true,
+  "order": 3
+}

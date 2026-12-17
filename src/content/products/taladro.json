@@ -1,0 +1,9 @@
+{
+  "name": "Taladro percutor",
+  "category": "herramientas",
+  "description": "Consultá por modelos de taladros según el material y el tipo de trabajo.",
+  "image": "../../assets/taladro.jpg",
+  "imageAlt": "Taladro percutor sobre una mesa de trabajo",
+  "illustrative": true,
+  "order": 1
+}

@@ -1,0 +1,40 @@
+---
+import { business, whatsapp, whatsappLink } from '../data/business';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="cotizacion" class="section quote-section" aria-labelledby="titulo-cotizacion">
+  <div class="shell split quote-split">
+    <div>
+      <SectionHeading id="titulo-cotizacion" label="05 / Cotizaciones" title="Prepará tu cotización" description="Agregá productos y cantidades. Revisá tu lista y enviá la consulta directamente por WhatsApp." />
+      <p>¿No encontraste un producto? Escribilo en el mensaje.</p>
+      <p class="quote-independent" id="nota-cotizacion">La tienda te confirma el precio y la disponibilidad.</p>
+    </div>
+    <div class="quote-panel">
+      <h3 id="titulo-lista">Tu lista <span id="total-cotizacion">/ 0 productos</span></h3>
+      <p id="lista-vacia">Tu lista está vacía. Podés agregar productos o enviar una consulta libre.</p>
+      <ul id="lista-cotizacion" class="quote-list" aria-label="Productos para cotizar" hidden></ul>
+      <p class="sr-only" id="estado-cotizacion" role="status"></p>
+      <form id="form-cotizacion" action={whatsapp} aria-labelledby="titulo-lista" hidden>
+        <label for="nombre-cotizacion">Tu nombre <span>(opcional)</span></label>
+        <input id="nombre-cotizacion" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Ej. Ana" />
+        <label for="mensaje-cotizacion">Mensaje o detalles <span id="nota-mensaje">(opcional si agregaste productos)</span></label>
+        <textarea id="mensaje-cotizacion" name="mensaje" rows="3" maxlength="600" aria-describedby="nota-cotizacion" placeholder="Ej. ¿Hay disponibilidad?"></textarea>
+        <p class="form-error" id="error-cotizacion" role="status" hidden>Agregá un producto o escribí qué necesitás.</p>
+        <button class="button button-dark w-full" type="submit">Continuar en WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="form-note">Podés revisar el mensaje en WhatsApp antes de enviarlo.</p>
+      </form>
+      <a class="button button-dark" id="whatsapp-sin-formulario" href={whatsappLink(`Hola, ${business.name}. Quisiera solicitar una cotización.`)}>Cotizar por WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <template id="item-cotizacion">
+    <li class="quote-item">
+      <span class="quote-item-name" data-item-name></span>
+      <div class="quote-item-controls">
+        <button type="button" data-quantity="decrease">−</button>
+        <span data-item-quantity></span>
+        <button type="button" data-quantity="increase">+</button>
+        <button type="button" data-quantity="remove">Quitar</button>
+      </div>
+    </li>
+  </template>
+</section>

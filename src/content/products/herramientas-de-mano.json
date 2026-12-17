@@ -1,0 +1,9 @@
+{
+  "name": "Herramientas de mano",
+  "category": "herramientas",
+  "description": "Pedí información sobre juegos de herramientas y piezas individuales.",
+  "image": "../../assets/herramientas.jpg",
+  "imageAlt": "Herramientas de mano ordenadas en un taller",
+  "illustrative": true,
+  "order": 2
+}

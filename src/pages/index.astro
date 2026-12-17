@@ -1,0 +1,177 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Catalog from '../components/Catalog.astro';
+import Quote from '../components/Quote.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Site from '../layouts/Site.astro';
+import plans from '../assets/planos.jpg';
+import { brands, business, categories, categoryIds, directions, questions, services, whatsappLink } from '../data/business';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const socialImage = await getImage({ src: plans, width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
+const title = 'Ferretería Vimat | Herramientas y materiales en Managua';
+const description = 'Encontrá herramientas, materiales de construcción y servicios de remodelación y aire acondicionado en Ferretería Vimat, Batahola Norte. Cotizá por WhatsApp.';
+const contact = whatsappLink(`Hola, ${business.name}. Quisiera hacer una consulta.`);
+const nav = [
+  ['Productos', '#productos'], ['Servicios', '#servicios'], ['Nosotros', '#nosotros'], ['Ubicación', '#ubicacion'],
+];
+---
+<Site title={title} description={description} image={socialImage.src}>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#inicio"><span aria-hidden="true">V</span>{business.name}</a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+      </nav>
+      <a class="button button-small header-quote" href="#cotizacion">Cotizar <span class="quote-badge" data-quote-count hidden></span><span aria-hidden="true">↗</span></a>
+      <details class="mobile-menu" id="menu-movil">
+        <summary>Menú <span aria-hidden="true">≡</span></summary>
+        <nav aria-label="Navegación móvil">
+          {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+          <a href="#cotizacion">Cotizar <span class="quote-badge" data-quote-count hidden></span><span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero" aria-labelledby="titulo-principal">
+      <div class="shell split hero-split">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">Ferretería Vimat / Managua</p>
+          <h1 id="titulo-principal">Grandes proyectos empiezan aquí.</h1>
+          <p class="lede">De una reparación en casa a una remodelación: encontrá materiales y ayuda cerca de vos.</p>
+          <div class="actions">
+            <a class="button" href="#cotizacion">Cotizar ahora <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#productos">Ver productos <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <Image src={plans} alt="Una persona dibuja sobre los planos de un proyecto" widths={[420, 640, 900, 1200]} width={900} sizes="(max-width: 767px) 92vw, 44vw" priority />
+        </figure>
+      </div>
+    </section>
+
+    <section class="brands" aria-labelledby="titulo-marcas">
+      <div class="shell">
+        <h2 class="eyebrow" id="titulo-marcas">Marcas que encontrás en Vimat</h2>
+        <ul role="list">
+          {brands.map(({ name, logo, width, height }) => (
+            <li>
+              <img src={`/brands/${logo}`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="categorias" class="section surface" aria-labelledby="titulo-categorias">
+      <div class="shell">
+        <SectionHeading id="titulo-categorias" label="01 / Materiales" title="Materiales para cada etapa" description="Siete familias para encontrar lo que necesitás." />
+        <ul class="category-grid">
+          {categoryIds.map((id, index) => (
+            <li>
+              <a class="category-card" href={`?categoria=${id}#productos`} data-category-link={id}>
+                <span class="eyebrow" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <strong>{categories[id].label}</strong>
+                <span>{categories[id].description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <Catalog products={products} />
+
+    <section id="servicios" class="section dark-section" aria-labelledby="titulo-servicios">
+      <div class="shell">
+        <SectionHeading id="titulo-servicios" label="03 / Servicios" title="Espacios que se transforman" description="Consultá el alcance y la disponibilidad para tu proyecto." />
+        <div class="service-grid">
+          {services.map(({ title, description }, index) => (
+            <article class="service-card">
+              <p class="eyebrow"><span aria-hidden="true">0{index + 1} / </span>Servicio</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <a class="text-link" href={whatsappLink(`Hola, ${business.name}. Quisiera cotizar el servicio de ${title.toLowerCase()}.`)} aria-label={`Consultar por WhatsApp: ${title}`}>Consultar servicio <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section surface" aria-labelledby="titulo-nosotros">
+      <div class="shell split about-split">
+        <div>
+          <SectionHeading id="titulo-nosotros" label="04 / Nosotros" title="Tu ferretería de barrio" description="Estamos en Batahola Norte. En Vimat encontrás materiales, herramientas y ayuda para resolver desde un arreglo en casa hasta un proyecto completo." />
+          <a class="text-link" href="#ubicacion">Conocé nuestra ubicación <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="blueprint" data-blueprint>
+          <p>Batahola Norte<br /> Managua</p>
+          <div class="blueprint-scene" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <Quote />
+
+    <section id="ubicacion" class="section" aria-labelledby="titulo-ubicacion">
+      <div class="shell split">
+        <div>
+          <SectionHeading id="titulo-ubicacion" label="06 / Ubicación" title="Visitanos en Batahola Norte" />
+          <address class="address">{business.address} {business.city}, Nicaragua.</address>
+          <a class="text-link" href={contact}>WhatsApp · {business.phone} <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="location-card" href={directions}>
+          <span class="location-label">
+            <strong>Batahola Norte</strong>
+            <span>Buscar indicaciones en Google Maps <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section surface" aria-labelledby="titulo-preguntas">
+      <div class="shell split faq-split">
+        <div>
+          <SectionHeading id="titulo-preguntas" label="07 / Antes de cotizar" title="Preguntas frecuentes" />
+          <p>¿Otra pregunta? <a class="text-link" href={contact}>Escribinos al {business.phone}.</a></p>
+        </div>
+        <div class="faq">
+          {questions.map(({ title, answer }) => (
+            <details>
+              <summary>{title}<span class="faq-indicator" aria-hidden="true"></span></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer dark-section">
+    <div class="shell">
+      <div class="footer-main">
+        <div>
+          <a class="footer-name" href="#inicio">{business.name}</a>
+          <p>Herramientas, materiales y servicios.</p>
+        </div>
+        <p>{business.neighborhood}, {business.city} · <a href={contact}>{business.phone}</a></p>
+        <div class="footer-links">
+          <a class="text-link" href={business.facebook}>Facebook <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={contact}>WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p class="footer-end">{business.name} / Nicaragua</p>
+    </div>
+  </footer>
+</Site>
+
+<script>
+  import { initLanding } from '../scripts/landing';
+  initLanding();
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    void import('../scripts/motion').then(({ initMotion }) => initMotion());
+  }
+</script>

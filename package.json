@@ -1,0 +1,29 @@
+{
+  "name": "ferreteria-vimat",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3",
+    "@tailwindcss/vite": "^4",
+    "astro": "^7.5.2",
+    "gsap": "^3.13",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4",
+    "three": "^0.183"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9",
+    "@types/three": "^0.183",
+    "typescript": "^5.9"
+  }
+}
